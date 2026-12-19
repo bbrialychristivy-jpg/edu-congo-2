@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edu-Congo - Apprendre, Réviser, Réussir</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#f4f6f8;color:#222}
+header{background:#0b6b3a;color:#fff;padding:14px 12px;position:sticky;top:0;z-index:10}
+.top{max-width:1000px;margin:auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.logo{font-weight:900;font-size:22px}
+.logo span{color:#ffcc00}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{background:#ff8c00;color:#fff;text-decoration:none;padding:8px 12px;border-radius:20px;font-weight:bold;font-size:14px}
+.hero{background:#0b6b3a;color:#fff;text-align:center;padding:28px 12px}
+.hero h1{font-size:28px;margin-bottom:8px}
+.wrap{max-width:1000px;margin:auto;padding:16px 12px}
+.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:16px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.card h2{color:#0b6b3a;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+.matiere{background:#fff7e6;border:2px solid #ffcc00;border-radius:12px;padding:14px;text-align:center}
+.matiere p{font-size:13px;color:#555;margin:6px 0 10px}
+.btn{display:inline-block;background:#0b6b3a;color:#fff;text-decoration:none;padding:10px 14px;border-radius:8px;font-weight:bold;border:0;cursor:pointer;width:100%;text-align:center;font-size:16px}
+.btn-small{width:auto;padding:6px 10px;font-size:13px}
+.btn-red{background:#e53935}
+.btn-grey{background:#777}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{flex:1;padding:12px;border:2px solid #0b6b3a;background:#fff;border-radius:10px;font-weight:bold;cursor:pointer}
+.tabs button.active{background:#0b6b3a;color:#fff}
+label{font-weight:bold;display:block;margin-top:12px;margin-bottom:5px}
+input,select,textarea{width:100%;padding:12px;border:2px solid #ddd;border-radius:8px;font-size:15px}
+textarea{min-height:110px}
+.hidden{display:none}
+.success{background:#e6ffe9;border:2px solid #25D366;padding:12px;border-radius:8px;margin-top:12px;display:none}
+.inscrit{background:#f9f9f9;border:1px solid #ddd;border-radius:10px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.inscrit b{color:#0b6b3a}
+.inscrit small{color:#666}
+footer{background:#111;color:#ddd;text-align:center;padding:18px;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="top">
+<div class="logo">EDU-<span>CONGO</span> 🇨🇬</div>
+<nav>
+<a href="#accueil">Accueil</a>
+<a href="#cours">Cours</a>
+<a href="#inscriptions">Inscriptions LIVE</a>
+<a href="#publier">Publier</a>
+</nav>
+</div>
+</header>
+
+<section class="hero" id="accueil">
+<h1>Apprendre, Réviser, Réussir</h1>
+<p>Cours pour Collège & Lycée - Terminale A, C, D - Congo Brazzaville</p>
+<br>
+<a href="#publier" style="background:#ffcc00;color:#111;padding:12px 18px;border-radius:20px;font-weight:900;text-decoration:none;display:inline-block">+ PUBLIER UN COURS</a>
+</section>
+
+<div class="wrap">
+
+<div class="card" id="cours">
+<h2>📚 Nos Cours</h2>
+<div class="grid">
+<div class="matiere"><b>Maths</b><p>Nombres Complexes, Fonctions, Probabilités</p><a class="btn" href="#publier">Publier</a></div>
+<div class="matiere"><b>SVT</b><p>Génétique, Immunologie, Géologie</p><a class="btn" href="#publier">Publier</a></div>
+<div class="matiere"><b>Physique-Chimie</b><p>Mécanique, Électricité, Chimie</p><a class="btn" href="#publier">Publier</a></div>
+</div>
+</div>
+
+<!-- INSCRIPTIONS LIVE -->
+<div class="card" id="inscriptions">
+<h2>🔴 LIVE - Liste des Inscriptions <span id="compteur">(0)</span></h2>
+<p style="font-size:14px;color:#555">Les noms et les cours restent enregistrés. Tu peux supprimer quand tu veux.</p>
+
+<label>Ton Nom *</label>
+<input id="nomInscrit" type="text" placeholder="Ex : Christivy">
+<label>Ton Cours *</label>
+<input id="coursInscrit" type="text" placeholder="Ex : Maths - Nombres Complexes">
+<button class="btn" style="margin-top:12px" onclick="ajouterInscription()">+ M'INSCRIRE / AJOUTER À LA LISTE</button>
+
+<div id="listeInscriptions" style="margin-top:16px"></div>
+<button class="btn btn-grey" onclick="toutEffacer()">Effacer toute la liste</button>
+</div>
+
+<!-- PUBLIER -->
+<div class="card" id="publier">
+<h2>📝 Publier un Cours</h2>
+<div class="tabs">
+<button id="btnTexte" class="active" type="button" onclick="choisir('texte')">1. Publier en TEXTE</button>
+<button id="btnLien" type="button" onclick="choisir('lien')">2. Publier PDF / VIDÉO / IMAGE</button>
+</div>
+
+<form onsubmit="return envoyerWhatsApp(event)">
+<label>Ton Nom *</label>
+<input id="nom" type="text" placeholder="Ex : Christivy" required>
+<label>Matière *</label>
+<select id="matiereSelect" required>
+<option value="">-- Choisir --</option>
+<option>Maths</option><option>SVT</option><option>Physique-Chimie</option>
+<option>Français</option><option>Anglais</option><option>Histoire-Géo</option>
+<option>Philosophie</option><option>Autre</option>
+</select>
+<label>Classe *</label>
+<select id="classe" required>
+<option value="">-- Choisir --</option>
+<option>6ème</option><option>5ème</option><option>4ème</option><option>3ème</option>
+<option>2nde</option><option>1ère</option>
+<option>Terminale A</option><option>Terminale C</option><option>Terminale D</option>
+</select>
+<label>Titre du Cours *</label>
+<input id="titre" type="text" placeholder="Ex : NOMBRES COMPLEXES" required>
+
+<div id="partieTexte">
+<label>Ton Cours en Texte *</label>
+<textarea id="contenu" placeholder="Écris ton cours ici..."></textarea>
+</div>
+
+<div id="partieLien" class="hidden">
+<label>Lien du Cours (PDF / Vidéo / Image) *</label>
+<input id="lien" type="text" placeholder="Colle ici le lien Google Drive, YouTube...">
+<label>Petit résumé (optionnel)</label>
+<textarea id="resumeLien" placeholder="Ex : Ce PDF explique les nombres complexes..."></textarea>
+</div>
+
+<br>
+<button type="submit" class="btn" style="background:#25D366">ENVOYER MON COURS AU PROF SUR WHATSAPP ➤</button>
+<p style="font-size:13px;color:#666;margin-top:8px">Après avoir cliqué, WhatsApp va s'ouvrir. Clique sur <b>Envoyer ➤</b> dans WhatsApp. Ton cours sera aussi ajouté à la liste LIVE ci-dessus.</p>
+<div id="ok" class="success">✅ WhatsApp ouvert ! Clique sur <b>Envoyer</b> dans WhatsApp.</div>
+</form>
+</div>
+
+<div class="card">
+<h2>🎥 Comment publier un PDF ?</h2>
+<p>1. Mets ton PDF sur <b>Google Drive</b><br>2. <b>Partager &gt; Tout le monde avec le lien</b><br>3. Copie le lien<br>4. Colle-le dans <b>“Publier PDF / VIDÉO / IMAGE”</b></p>
+</div>
+
+</div>
+
+<footer>Edu-Congo © 2026 - Brazzaville, Congo</footer>
+
+<script>
+const NUMERO_PROF = "242061541973";
+let mode = "texte";
+
+// --- LISTE INSCRIPTIONS : SAUVEGARDE EN LIGNE SUR L'APPAREIL ---
+function getListe(){
+  try{ return JSON.parse(localStorage.getItem("edu_congo_inscriptions") || "[]"); }
+  catch(e){ return []; }
+}
+function saveListe(liste){
+  localStorage.setItem("edu_congo_inscriptions", JSON.stringify(liste));
+}
+function afficherListe(){
+  const liste = getListe();
+  const zone = document.getElementById("listeInscriptions");
+  document.getElementById("compteur").textContent = "(" + liste.length + ")";
+  if(liste.length === 0){
+    zone.innerHTML = "<p style='color:#888'>Aucune inscription pour le moment. Sois le premier !</p>";
+    return;
+  }
+  zone.innerHTML = "";
+  liste.forEach((item, index) => {
+    const div = document.createElement("div");
+    div.className = "inscrit";
+    div.innerHTML = "<div><b>" + item.nom + "</b><br><small>" + item.cours + "<br>" + item.date + "</small></div>";
+    const btn = document.createElement("button");
+    btn.className = "btn btn-red btn-small";
+    btn.textContent = "Supprimer ❌";
+    btn.onclick = function(){ supprimerUn(index); };
+    div.appendChild(btn);
+    zone.appendChild(div);
+  });
+}
+function ajouterInscription(){
+  const nom = document.getElementById("nomInscrit").value.trim();
+  const cours = document.getElementById("coursInscrit").value.trim();
+  if(!nom || !cours){ alert("Écris ton Nom et ton Cours !"); return; }
+  const liste = getListe();
+  liste.unshift({nom: nom, cours: cours, date: new Date().toLocaleString("fr-FR")});
+  saveListe(liste);
+  document.getElementById("nomInscrit").value = "";
+  document.getElementById("coursInscrit").value = "";
+  afficherListe();
+  alert("✅ Ajouté à la liste LIVE !");
+}
+function supprimerUn(index){
+  if(!confirm("Supprimer cette inscription ?")) return;
+  const liste = getListe();
+  liste.splice(index, 1);
+  saveListe(liste);
+  afficherListe();
+}
+function toutEffacer(){
+  if(!confirm("Effacer TOUTE la liste ?")) return;
+  saveListe([]);
+  afficherListe();
+}
+
+// --- PUBLIER ---
+function choisir(m){
+  mode = m;
+  document.getElementById("btnTexte").classList.toggle("active", m === "texte");
+  document.getElementById("btnLien").classList.toggle("active", m === "lien");
+  document.getElementById("partieTexte").classList.toggle("hidden", m !== "texte");
+  document.getElementById("partieLien").classList.toggle("hidden", m !== "lien");
+}
+
+function envoyerWhatsApp(e){
+  e.preventDefault();
+  const nom = document.getElementById("nom").value.trim();
+  const matiere = document.getElementById("matiereSelect").value;
+  const classe = document.getElementById("classe").value;
+  const titre = document.getElementById("titre").value.trim();
+  const contenu = document.getElementById("contenu").value.trim();
+  const lien = document.getElementById("lien").value.trim();
+  const resume = document.getElementById("resumeLien").value.trim();
+
+  if(!nom || !matiere || !classe || !titre){ alert("Remplis Nom, Matière, Classe et Titre !"); return false; }
+  if(mode === "texte" && !contenu){ alert("Écris ton cours en texte !"); return false; }
+  if(mode === "lien" && !lien){ alert("Colle le lien de ton PDF / Vidéo / Image !"); return false; }
+
+  // Ajoute aussi dans la liste LIVE
+  const liste = getListe();
+  liste.unshift({nom: nom, cours: matiere + " - " + titre + " (" + classe + ")", date: new Date().toLocaleString("fr-FR")});
+  saveListe(liste);
+  afficherListe();
+
+  let msg = "📚 *NOUVEAU COURS - EDU-CONGO*%0A%0A";
+  msg += "👤 *Nom :* " + encodeURIComponent(nom) + "%0A";
+  msg += "📖 *Matière :* " + encodeURIComponent(matiere) + "%0A";
+  msg += "🎓 *Classe :* " + encodeURIComponent(classe) + "%0A";
+  msg += "📌 *Titre :* " + encodeURIComponent(titre) + "%0A%0A";
+  if(mode === "texte"){
+    msg += "📝 *COURS EN TEXTE :*%0A" + encodeURIComponent(contenu);
+  } else {
+    msg += "🔗 *LIEN PDF / VIDÉO / IMAGE :*%0A" + encodeURIComponent(lien) + "%0A%0A";
+    if(resume) msg += "📝 *Résumé :*%0A" + encodeURIComponent(resume);
+  }
+  document.getElementById("ok").style.display = "block";
+  window.open("https://wa.me/" + NUMERO_PROF + "?text=" + msg, "_blank");
+  return false;
+}
+
+afficherListe();
+</script>
+</body>
+</html>
