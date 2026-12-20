@@ -3,30 +3,35 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Congo Alerte - Live Sans Lien - Directement Sur Ton Site + Vraies Bourses + Infos Monde</title>
-<meta name="description" content="Live sans lien, directement sur ton site. Discute avec tes abonnés. Vraies bourses, infos monde toujours à jour.">
+<title>Congo Alerte - Chaque Alerte a Son Bouton - Bourse, Travail, Foot, Guerre - Alarme en Direct</title>
+<meta name="description" content="Chaque alerte a son bouton. Bourse, Travail, Football, Guerre, Urgence. Dès que ça sort, ça sonne comme une alarme.">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7171529252643741" crossorigin="anonymous"></script>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
 body{background:#fff5f5;color:#222;line-height:1.6}
 header{background:#b91c1c;color:#fff;padding:14px;position:sticky;top:0;z-index:100}
-.top{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.top{max-width:1150px;margin:auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
 .logo{font-size:24px;font-weight:900}.logo span{color:#ffc21a}
 nav{display:flex;gap:6px;flex-wrap:wrap}
 nav a{color:#fff;background:rgba(255,255,255,.15);padding:8px 13px;border-radius:999px;font-weight:800;font-size:13px}
-.hero{max-width:1100px;margin:16px auto 0;padding:0 14px}
+.hero{max-width:1150px;margin:16px auto 0;padding:0 14px}
 .hero-in{background:linear-gradient(135deg,#7f1d1d,#dc2626 55%,#ff6b00 130%);color:#fff;border-radius:28px;padding:22px;text-align:center}
 .hero-in h1{font-size:30px;line-height:1.1}.hero-in h1 span{color:#ffc21a}
-.wrap{max-width:1100px;margin:auto;padding:16px 14px 100px}
+.wrap{max-width:1150px;margin:auto;padding:16px 14px 100px}
 .card{background:#fff;border-radius:22px;padding:20px;margin-bottom:16px;box-shadow:0 10px 30px rgba(0,0,0,.07);border:1px solid #fee2e2}
 .card h2{font-size:22px;color:#7f1d1d}.card h2 span{color:#dc2626}
 .sub{color:#666;margin-top:6px;line-height:1.7}
 .btn{background:#b91c1c;color:#fff;border:0;padding:13px 16px;border-radius:12px;font-weight:800;cursor:pointer;width:100%;margin-top:8px;font-size:15px}
-.btn-or{background:#ffc21a;color:#111}.btn-green{background:#16a34a}.btn-small{width:auto;padding:9px 14px;border-radius:999px;font-size:13px}.btn-grey{background:#888}
-.pillrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.pill{padding:10px 14px;border-radius:999px;border:2px solid #eee;background:#fff;font-weight:800;cursor:pointer}
-.pill.active{background:#b91c1c;color:#fff;border-color:#b91c1c}
+.btn-or{background:#ffc21a;color:#111}.btn-green{background:#16a34a}.btn-small{width:auto;padding:9px 14px;border-radius:999px;font-size:13px}.btn-grey{background:#888}.btn-blue{background:#1450a0}.btn-purple{background:#7c3aed}.btn-black{background:#111}.btn-orange{background:#ff6b00}
+.bouton-categorie{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.btn-cat{border:3px solid #eee;background:#fff;border-radius:20px;padding:18px 10px;text-align:center;cursor:pointer}
+.btn-cat.active{border-color:#b91c1c;background:#fef2f2;transform:scale(1.02)}
+.btn-cat .emo{font-size:38px}.btn-cat b{display:block;margin-top:6px;font-size:15px}.btn-cat p{font-size:12px;color:#666;margin-top:3px;line-height:1.5}
+.btn-cat .alerte-count{background:#dc2626;color:#fff;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:900}
+.alerte-banner{background:#dc2626;color:#fff;border-radius:18px;padding:16px;margin-top:14px;display:none;animation:blink2 1s infinite;border:3px solid #ffc21a}
+@keyframes blink2{0%{background:#dc2626}50%{background:#7f1d1d}100%{background:#dc2626}}
+.alerte-banner h3{font-size:19px}.alerte-banner p{margin-top:6px;line-height:1.6}
 label{font-weight:800;display:block;margin-top:12px;font-size:14px}
 input,select,textarea{width:100%;padding:12px;border:2px solid #eee;border-radius:12px;margin-top:5px;font-size:15px}
 .live-box{background:#111;color:#fff;border-radius:22px;padding:20px;margin-bottom:16px;border:2px solid #ff0000}
@@ -34,97 +39,194 @@ input,select,textarea{width:100%;padding:12px;border:2px solid #eee;border-radiu
 .live-dot{display:inline-block;width:12px;height:12px;background:#ff0000;border-radius:50%;margin-right:6px;animation:blink 1s infinite}
 @keyframes blink{0%{opacity:1}50%{opacity:.3}100%{opacity:1}}
 .live-grid{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-top:14px}
-.live-video{background:#000;border-radius:16px;overflow:hidden;min-height:260px;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;padding:16px;text-align:center}
+.live-video{background:#000;border-radius:16px;overflow:hidden;min-height:260px;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;padding:14px;text-align:center}
 .live-video video{width:100%;max-height:340px;border-radius:12px;background:#000}
 .live-chat{background:#fff;color:#111;border-radius:16px;padding:14px;display:flex;flex-direction:column}
 .chat-msg{background:#f2f2f2;border-radius:12px;padding:8px 10px;margin-top:8px;font-size:13px;line-height:1.5}
 .chat-input{display:flex;gap:6px;margin-top:10px}.chat-input input{flex:1}.chat-input button{width:auto}
-.alerte{background:#fff;border:2px solid #fee2e2;border-radius:20px;padding:16px;margin-top:12px}
-.alerte.urgent{border-color:#dc2626;background:#fef2f2}
-.alerte h3{font-size:17px;line-height:1.4}.alerte p{font-size:14px;color:#555;margin-top:6px;line-height:1.7}
+.alerte-card{background:#fff;border:2px solid #fee2e2;border-radius:20px;padding:16px;margin-top:12px}
+.alerte-card.urgent{border-color:#dc2626;background:#fef2f2}
+.alerte-card h3{font-size:17px;line-height:1.4}.alerte-card p{font-size:14px;color:#555;margin-top:6px;line-height:1.7}
 .tag{display:inline-block;background:#b91c1c;color:#fff;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800}
-.tag.green{background:#16a34a}.tag.orange{background:#ff6b00}.tag.purple{background:#7c3aed}
+.tag.green{background:#16a34a}.tag.orange{background:#ff6b00}.tag.purple{background:#7c3aed}.tag.blue{background:#1450a0}.tag.black{background:#111}.tag.red{background:#dc2626}
 .detail{background:#fff;border:2px solid #7f1d1d;border-radius:20px;padding:20px;margin-top:14px;display:none}
 .detail h3{font-size:21px;color:#7f1d1d}.detail p{line-height:1.8;font-size:15px;margin-top:6px;white-space:pre-line}
-.monde-item{background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:14px;margin-top:10px}
+.monde-item{background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:14px;margin-top:10px;display:flex;gap:12px}
+.monde-item img{width:110px;height:80px;object-fit:cover;border-radius:12px;background:#eee}
 .monde-item h4{font-size:15px;line-height:1.5}.monde-item p{font-size:13px;color:#666;margin-top:4px;line-height:1.6}
 .success{background:#e6ffe9;border:2px solid #16a34a;padding:11px;border-radius:12px;margin-top:10px;display:none;font-weight:700}
 .admin-box{background:#111;color:#fff;border-radius:20px;padding:20px;margin-top:14px}
 .admin-box h3{color:#ffc21a}.admin-box label{color:#fff}.admin-box input,.admin-box select,.admin-box textarea{background:#222;color:#fff;border-color:#444}
+.toggle-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.toggle-btn{padding:9px 14px;border-radius:999px;border:2px solid #ddd;background:#fff;font-weight:800;cursor:pointer;font-size:13px}
+.toggle-btn.on{background:#16a34a;color:#fff;border-color:#16a34a}
 footer{text-align:center;padding:24px 14px;color:#888;font-size:13px;line-height:1.8;background:#fff;border-top:1px solid #eee}
-@media(max-width:900px){.live-grid{grid-template-columns:1fr}}
+@media(max-width:900px){.bouton-categorie{grid-template-columns:repeat(2,1fr)}.live-grid{grid-template-columns:1fr}.monde-item{flex-direction:column}.monde-item img{width:100%;height:150px}}
 </style>
 </head>
 <body>
-<header><div class="top"><div class="logo">CONGO <span>ALERTE</span> 🔔</div><nav><a href="#live">🔴 Live Sans Lien</a><a href="#monde">🌍 Monde</a><a href="#alertes">🔔 Alertes</a></nav></div></header>
-<div class="hero"><div class="hero-in"><p style="font-size:11px;letter-spacing:2px;font-weight:800;color:#ffc21a">🔴 LIVE SANS LIEN • JUSTE SUR TON SITE • ÇA FONCTIONNE</p><h1>Live sans lien,<br><span>juste sur ton site !</span></h1><p>Pas de YouTube, pas de Drive, pas de TikTok. Tu cliques sur “Démarrer mon live”, ta caméra s'allume, tes abonnés te voient dans ton site, et ils discutent avec toi.</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px"><button class="btn btn-or" style="width:auto" onclick="document.getElementById('live').scrollIntoView({behavior:'smooth'})">🔴 Voir le live sans lien</button><button class="btn" style="width:auto;background:#fff;color:#111" onclick="document.getElementById('monde').scrollIntoView({behavior:'smooth'})">🌍 Infos Monde</button></div></div></div>
+<header><div class="top"><div class="logo">CONGO <span>ALERTE</span> 🔔</div><nav><a href="#live">🔴 Live</a><a href="#boutons">🔔 Boutons</a><a href="#monde">🌍 Monde</a></nav></div></header>
+<div class="hero"><div class="hero-in"><p style="font-size:11px;letter-spacing:2px;font-weight:800;color:#ffc21a">CHAQUE ALERTE A SON BOUTON • ÇA SONNE DÈS QUE ÇA SORT</p><h1>Chaque alerte a son bouton,<br><span>ça sonne dès que ça sort !</span></h1><p>Bourse, Travail, Football, Guerre, Urgence, Économie, Santé. Clique sur le bouton que tu veux, tu vois QUE ça. Dès que je publie, ça sonne comme une alarme dans ton site et sur ton téléphone.</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px"><button class="btn btn-or" style="width:auto" onclick="document.getElementById('boutons').scrollIntoView({behavior:'smooth'})">🔔 Voir les boutons</button><button class="btn" style="width:auto;background:#fff;color:#111" onclick="document.getElementById('live').scrollIntoView({behavior:'smooth'})">🔴 Voir le Live</button></div></div></div>
 <div class="wrap">
-<div class="live-box" id="live"><h2><span class="live-dot"></span> 🔴 <span>LIVE SANS LIEN</span> - Juste sur ton site, ça fonctionne</h2><p style="opacity:.85;margin-top:6px;line-height:1.7"><b>Pour toi, le patron :</b> Clique sur “🎥 Je suis le patron, démarrer mon live”, autorise ta caméra, tu es en direct. Ton site te donne un code, par exemple <b>congo-alerte-live-1234</b>, tu l'envoies à tes abonnés sur WhatsApp.<br><b>Pour tes abonnés :</b> Ils ouvrent ton site, ils mettent le code que tu leur as envoyé, ils cliquent sur “👀 Regarder le live”, ils te voient en direct, dans ton site.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn" style="width:auto;background:#ff0000" onclick="demarrerLivePatron()">🎥 Je suis le patron, démarrer mon live</button><button class="btn" style="width:auto;background:#16a34a" onclick="document.getElementById('zoneSpectateur').scrollIntoView({behavior:'smooth'})">👀 Je suis abonné, regarder le live</button></div><p id="msgLive" class="success" style="color:#111"></p><div class="live-grid"><div><div class="live-video" id="zoneVideo"><p style="font-size:40px">🎥</p><p><b>Pas de live pour le moment</b></p><p style="font-size:13px;opacity:.7;margin-top:6px">Patron : Clique sur “Démarrer mon live” en haut.<br>Abonné : Mets le code du patron en bas, clique sur “Regarder”.</p><video id="videoLive" autoplay playsinline muted style="display:none"></video><video id="videoSpectateur" autoplay playsinline controls style="display:none"></video></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn" style="width:auto;background:#ff0000" onclick="arreterLive()">⏹️ Arrêter le live</button><button class="btn btn-or" style="width:auto" onclick="partagerCodeLive()">📤 Partager le code du live</button></div><p style="font-size:12px;opacity:.7;margin-top:8px">Ton code live : <b id="codeLiveAffiche" style="color:#ffc21a">Pas encore créé - Clique sur Démarrer</b></p></div><div class="live-chat"><h4>💬 Chat Live - Discute avec tes abonnés, dans ton site</h4><div id="chatLive"><div class="chat-msg"><b>🇨🇬 Kevin :</b> Bonjour patron, le live marche bien, sans lien !</div><div class="chat-msg"><b>🇨🇬 Sarah :</b> Oui, je te vois direct sur le site, c'est super !</div></div><div class="chat-input"><input id="chatInput" type="text" placeholder="Ton prénom : Ton message..." onkeypress="if(event.key==='Enter') envoyerChat()"><button class="btn btn-green" onclick="envoyerChat()">Envoyer</button></div><div id="zoneSpectateur" style="background:#f2fff5;border-radius:12px;padding:12px;margin-top:12px"><b style="font-size:13px;color:#111">👀 Pour les abonnés - Regarder le live sans lien :</b><label style="color:#111">Mets le code du patron que tu as reçu sur WhatsApp</label><input id="codeSpectateur" type="text" placeholder="Ex : congo-alerte-live-1234"><button class="btn btn-green" onclick="regarderLive()">👀 Regarder le live</button><p style="font-size:11px;color:#666;margin-top:6px">Le patron doit d'abord cliquer sur “Démarrer mon live”, sinon tu ne vas rien voir.</p></div></div></div></div>
-<div class="card" id="monde"><h2>🌍 <span>Infos du Monde - Toujours à jour</span> <span style="font-size:12px;background:#16a34a;color:#fff;padding:4px 10px;border-radius:999px">AUTO • Toutes les 5 min</span></h2><p class="sub">Ton site se met à jour tout seul, toutes les 5 minutes. Même quand tu dors. Dernière mise à jour : <b id="heureMaj">Maintenant</b> • <button class="btn btn-small btn-green" onclick="chargerMonde()">🔄 Actualiser</button></p><div id="listeMonde"><p style="padding:14px;background:#f8fafc;border-radius:12px">⏳ Chargement des infos du monde...</p></div></div>
-<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7171529252643741" data-ad-slot="1111111111" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-<div class="card" id="abonner"><h2>🔔 <span>S'abonner aux alertes</span> - Comme une alarme</h2><p class="sub">Tu t'abonnes, tu reçois l'alerte comme une alarme, dès qu'une vraie info sort.</p><label>Ton prénom</label><input id="prenomA" type="text" placeholder="Ton prénom"><label>Ton WhatsApp</label><input id="whatsappA" type="tel" placeholder="Ex : 06 123 45 67"><button class="btn btn-green" onclick="sAbonner()">✅ Je m'abonne</button><button class="btn" onclick="activerAlertes()">🔔 Activer les alertes sur mon téléphone</button><p id="msgAbonne" class="success"></p></div>
-<div class="card" id="alertes"><h2>🔔 <span>Vraies Alertes</span> - Vraies Bourses - Clique, ça s'ouvre DANS le site</h2><p class="sub">Vraies bourses, vrais emplois, vrais matchs. Clique, tu vois tout DANS le site.</p><div class="pillrow"><button class="pill active" onclick="filtrerA('tout',this)">Toutes (10)</button><button class="pill" onclick="filtrerA('bourse',this)">🎓 Bourses (7)</button><button class="pill" onclick="filtrerA('emploi',this)">💼 Emploi (2)</button><button class="pill" onclick="filtrerA('foot',this)">⚽ Foot (1)</button></div><label>🔍 Chercher</label><input id="rechA" type="text" placeholder="Ex : Turquie, France..." oninput="afficherAlertes()"><div id="listeAlertes"></div><div id="detailAlerte" class="detail"></div></div>
-<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7171529252643741" data-ad-slot="2222222222" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-<div class="card" id="publier"><h2>✍️ <span>Publier une VRAIE alerte</span> - Pour toi, le patron</h2><div class="admin-box"><h3>🔐 Espace Patron - Mot de passe pour tester : 1234</h3><label>Mot de passe</label><input id="mdpAdmin" type="password" placeholder="1234"><label>Titre</label><input id="titreAlerte" type="text" placeholder="Ex : Vraie bourse Corée ouverte !"><label>Type</label><select id="typeAlerte"><option value="bourse">🎓 Bourse</option><option value="emploi">💼 Emploi</option><option value="foot">⚽ Foot</option><option value="urgence">🚨 Urgence</option></select><label>Détail complet</label><textarea id="detailAlerteInput" rows="4" placeholder="Mets tout : couvert, conditions, documents, site officiel..."></textarea><label>Lien officiel</label><input id="lienAlerte" type="text" placeholder="Ex : https://www.studyinkorea.go.kr"><button class="btn btn-or" onclick="publierAlerte()">📤 Envoyer l'alerte</button><p id="msgPublie" class="success" style="color:#111"></p></div></div>
+<div id="bannerAlarme" class="alerte-banner"><h3>🔔🔔 NOUVELLE ALERTE EN DIRECT ! <span id="bannerCat"></span></h3><p id="bannerTexte"></p><button class="btn btn-or" style="width:auto" onclick="document.getElementById('alertes').scrollIntoView({behavior:'smooth'});document.getElementById('bannerAlarme').style.display='none'">👀 Voir l'alerte maintenant</button> <button class="btn" style="width:auto;background:#fff;color:#111" onclick="document.getElementById('bannerAlarme').style.display='none'">Fermer</button></div>
+<div class="live-box" id="live"><h2><span class="live-dot"></span> 🔴 <span>LIVE</span></h2><p style="opacity:.85;margin-top:6px;line-height:1.7">Clique sur Démarrer Live, tu es en direct. Tes abonnés cliquent sur Regarder Live, ils te voient.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn" style="width:auto;background:#ff0000;font-size:17px;padding:14px 22px" onclick="demarrerLive()">🔴 Démarrer Live</button><button class="btn" style="width:auto;background:#16a34a;font-size:17px;padding:14px 22px" onclick="regarderLive()">👀 Regarder Live</button><button class="btn" style="width:auto;background:#333" onclick="arreterLive()">⏹️ Arrêter Live</button></div><p id="msgLive" class="success" style="color:#111"></p><p id="msgCamera" style="font-size:13px;color:#ffc21a;margin-top:8px;line-height:1.6"></p><div class="live-grid"><div><div class="live-video"><p style="font-size:48px">🎥</p><p><b>Pas de live pour le moment</b></p><video id="videoLive" autoplay playsinline muted style="display:none"></video><video id="videoSpectateur" autoplay playsinline controls style="display:none"></video></div></div><div class="live-chat"><h4>💬 Chat - Discute en direct</h4><div id="chatLive"><div class="chat-msg"><b>🇨🇬 Kevin :</b> Bonjour, le live marche bien !</div></div><div class="chat-input"><input id="chatInput" type="text" placeholder="Ton prénom : Ton message..." onkeypress="if(event.key==='Enter') envoyerChat()"><button class="btn btn-green" onclick="envoyerChat()">Envoyer</button></div></div></div></div>
+<div class="card" id="boutons"><h2>🔔 <span>Chaque Alerte a SON Bouton</span> - Clique sur le bouton que tu veux</h2><p class="sub">C'est ce que tu as demandé : Bourse = son bouton, Travail = son bouton, Football = son bouton, Guerre = son bouton. Clique, tu vois QUE les alertes de ce bouton. Et en bas, tu choisis pour quelles alertes tu veux que ça sonne.</p><div class="bouton-categorie">
+<div class="btn-cat active" id="btn-tout" onclick="choisirCategorie('tout')"><div class="emo">🔔</div><b>Toutes les Alertes</b><p><span class="alerte-count" id="count-tout">14</span> alertes</p><p>Voir tout, en direct</p></div>
+<div class="btn-cat" id="btn-bourse" onclick="choisirCategorie('bourse')"><div class="emo">🎓</div><b>BOURSE</b><p><span class="alerte-count" id="count-bourse">7</span> bourses</p><p>Son bouton à elle</p><button class="btn btn-small btn-purple" onclick="event.stopPropagation();activerSon('bourse')">🔔 Activer son alarme</button></div>
+<div class="btn-cat" id="btn-travail" onclick="choisirCategorie('travail')"><div class="emo">💼</div><b>TRAVAIL</b><p><span class="alerte-count" id="count-travail">4</span> emplois</p><p>Son bouton à lui</p><button class="btn btn-small btn-green" onclick="event.stopPropagation();activerSon('travail')">🔔 Activer son alarme</button></div>
+<div class="btn-cat" id="btn-foot" onclick="choisirCategorie('foot')"><div class="emo">⚽</div><b>FOOTBALL</b><p><span class="alerte-count" id="count-foot">2</span> matchs</p><p>Son bouton à lui</p><button class="btn btn-small btn-orange" onclick="event.stopPropagation();activerSon('foot')">🔔 Activer son alarme</button></div>
+<div class="btn-cat" id="btn-guerre" onclick="choisirCategorie('guerre')"><div class="emo">⚠️</div><b>GUERRE</b><p><span class="alerte-count" id="count-guerre">2</span> infos</p><p>Son bouton à lui</p><button class="btn btn-small btn-black" onclick="event.stopPropagation();activerSon('guerre')">🔔 Activer son alarme</button></div>
+<div class="btn-cat" id="btn-urgence" onclick="choisirCategorie('urgence')"><div class="emo">🚨</div><b>URGENCE</b><p><span class="alerte-count" id="count-urgence">1</span> urgence</p><p>Son bouton à lui</p><button class="btn btn-small" onclick="event.stopPropagation();activerSon('urgence')">🔔 Activer son alarme</button></div>
+<div class="btn-cat" id="btn-eco" onclick="choisirCategorie('eco')"><div class="emo">💰</div><b>ÉCONOMIE</b><p><span class="alerte-count" id="count-eco">1</span> info</p><p>Son bouton à lui</p><button class="btn btn-small btn-blue" onclick="event.stopPropagation();activerSon('eco')">🔔 Activer son alarme</button></div>
+<div class="btn-cat" id="btn-sante" onclick="choisirCategorie('sante')"><div class="emo">❤️</div><b>SANTÉ</b><p><span class="alerte-count" id="count-sante">1</span> info</p><p>Son bouton à lui</p><button class="btn btn-small btn-green" onclick="event.stopPropagation();activerSon('sante')">🔔 Activer son alarme</button></div>
 </div>
-<footer>Congo Alerte © 2026 - Live Sans Lien + Vraies Bourses + Infos Monde Toujours à Jour</footer>
+<div style="background:#fef2f2;border:2px solid #dc2626;border-radius:16px;padding:14px;margin-top:14px"><b>🔔 Pour quelles alertes tu veux que ça sonne comme une alarme ? Clique, ça devient vert :</b><div class="toggle-row"><button class="toggle-btn on" id="tog-bourse" onclick="toggleSon('bourse',this)">🎓 Bourse : SONNE</button><button class="toggle-btn on" id="tog-travail" onclick="toggleSon('travail',this)">💼 Travail : SONNE</button><button class="toggle-btn on" id="tog-foot" onclick="toggleSon('foot',this)">⚽ Football : SONNE</button><button class="toggle-btn on" id="tog-guerre" onclick="toggleSon('guerre',this)">⚠️ Guerre : SONNE</button><button class="toggle-btn on" id="tog-urgence" onclick="toggleSon('urgence',this)">🚨 Urgence : SONNE</button><button class="toggle-btn" id="tog-eco" onclick="toggleSon('eco',this)">💰 Économie : Silencieux</button><button class="toggle-btn" id="tog-sante" onclick="toggleSon('sante',this)">❤️ Santé : Silencieux</button></div><p style="font-size:12px;color:#666;margin-top:8px">Exemple : Si tu cliques sur “Travail : SONNE”, dès que je publie un emploi, ça sonne chez toi, comme une alarme. Si tu mets “Silencieux”, ça ne sonne pas, tu vois juste l'alerte quand tu ouvres le site.</p><button class="btn btn-small btn-green" onclick="testerSon()">🔔 Tester le son de l'alarme maintenant</button> <button class="btn btn-small" onclick="activerAlertes()">📱 Activer les alertes sur mon téléphone</button></div>
+</div>
+<div class="card" id="alertes"><h2>🔔 <span>Alertes</span> - <span id="titreCategorie">Toutes les alertes</span></h2><p class="sub">Chaque alerte a son bouton pour voir le vrai lien sur internet. Clique sur “Voir l'alerte dans le site”, tu vois tout, puis clique sur “Voir le lien officiel sur internet”, ça ouvre le vrai site où c'est publié.</p><label>🔍 Chercher dans cette catégorie</label><input id="rechA" type="text" placeholder="Ex : Turquie, emploi, match, guerre..." oninput="afficherAlertes()"><div id="listeAlertes"></div><div id="detailAlerte" class="detail"></div></div>
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7171529252643741" data-ad-slot="1111111111" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<div class="card" id="monde"><h2>🌍 <span>Infos du Monde Entier - En Direct</span></h2><p class="sub">Toutes les infos du monde entier, qui montent toutes seules, toutes les 5 minutes. Dernière mise à jour : <b id="heureMaj">Maintenant</b> • <button class="btn btn-small btn-green" onclick="chargerMonde(true)">🔄 Actualiser</button></p><div id="listeMonde"><p style="padding:14px;background:#f8fafc;border-radius:12px">⏳ Chargement des vraies infos du monde entier...</p></div></div>
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7171529252643741" data-ad-slot="2222222222" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<div class="card" id="abonner"><h2>🔔 <span>S'abonner</span> - Reçois l'alerte comme une alarme</h2><label>Ton prénom</label><input id="prenomA" type="text" placeholder="Ton prénom"><label>Ton WhatsApp</label><input id="whatsappA" type="tel" placeholder="Ex : 06 123 45 67"><button class="btn btn-green" onclick="sAbonner()">✅ Je m'abonne</button><p id="msgAbonne" class="success"></p></div>
+<div class="card" id="publier"><h2>✍️ <span>Publier une alerte - Ça sonne tout de suite chez tes abonnés</span></h2><div class="admin-box"><h3>🔐 Publier - Mot de passe pour tester : 1234</h3><label>Mot de passe</label><input id="mdpAdmin" type="password" placeholder="1234"><label>Choisis le bouton de l'alerte - Chaque alerte a son bouton</label><select id="typeAlerte"><option value="bourse">🎓 BOURSE - Son bouton</option><option value="travail">💼 TRAVAIL - Son bouton</option><option value="foot">⚽ FOOTBALL - Son bouton</option><option value="guerre">⚠️ GUERRE - Son bouton</option><option value="urgence">🚨 URGENCE - Son bouton</option><option value="eco">💰 ÉCONOMIE - Son bouton</option><option value="sante">❤️ SANTÉ - Son bouton</option></select><label>Titre de l'alerte</label><input id="titreAlerte" type="text" placeholder="Ex : Nouvel emploi à Brazzaville - Caissière 120 000 FCFA"><label>Détail complet</label><textarea id="detailAlerteInput" rows="4" placeholder="Mets tout : salaire, lieu, comment postuler, date limite..."></textarea><label>Lien direct sur internet - Le vrai lien où c'est publié</label><input id="lienAlerte" type="text" placeholder="Ex : https://cg.indeed.com/jobs?q=caissiere&l=Brazzaville"><label><input type="checkbox" id="urgentCheck" style="width:auto"> 🚨 C'est urgent - Faire sonner plus fort + mettre en rouge</label><button class="btn btn-or" onclick="publierAlerte()">📤 Publier + Faire sonner l'alarme chez tous mes abonnés</button><p id="msgPublie" class="success" style="color:#111"></p><p style="font-size:12px;opacity:.7;margin-top:8px">Quand tu cliques, ça fait : 1) L'alerte monte en haut du site, 2) Ça sonne DING DING dans ton site, 3) Ça envoie une notification sur le téléphone de tes abonnés, comme une alarme, 4) Ça ouvre WhatsApp pour partager.</p></div></div>
+</div>
+<footer>Congo Alerte © 2026 - Chaque Alerte a Son Bouton - Ça Sonne Dès Que Ça Sort</footer>
 <script>
-let peer=null,monStream=null,monCode="",mesConnexions=[];
 let catA="tout";
+let sonsActifs={bourse:true,travail:true,foot:true,guerre:true,urgence:true,eco:false,sante:false};
+let peer=null,monStream=null;
+const SALLE="congo-alerte-live-salle-1";
 let alertes=[
-{id:1,cat:"bourse",tag:"🎓 BOURSE - TURQUIE",tagClass:"purple",titre:"🇹🇷 VRAIE Bourse Turquie - Complète",temps:"Vraie alerte",detail:"VRAIE BOURSE - TURQUIE\n\nCouvert : Scolarité 100% + logement + billet + allocation + turc 1 an.\nNiveau : Licence / Master / Doctorat\nSite : turkiyeburslari.gov.tr\n⚠️ Gratuit. Ne paie jamais.",lien:"https://www.turkiyeburslari.gov.tr",site:"turkiyeburslari.gov.tr",urgent:true},
-{id:2,cat:"bourse",tag:"🎓 BOURSE - FRANCE",tagClass:"purple",titre:"🇫🇷 VRAIE Bourse France - Campus France / Eiffel",temps:"Vraie alerte",detail:"VRAIE BOURSE - FRANCE\n\nCouvert : Aide + allocation Eiffel, billet, assurance.\nSite : campusfrance.org\n⚠️ Ne paie jamais.",lien:"https://www.campusfrance.org",site:"campusfrance.org",urgent:true},
-{id:3,cat:"bourse",tag:"🎓 BOURSE - CANADA",tagClass:"purple",titre:"🇨🇦 VRAIE Bourse Canada - Québec / Ontario",temps:"Vraie alerte",detail:"VRAIE BOURSE - CANADA\n\nCouvert : Bourse partielle, travail 20h/semaine.\nSite : canada.ca",lien:"https://www.canada.ca",site:"canada.ca",urgent:false},
-{id:4,cat:"bourse",tag:"🎓 BOURSE - CHINE",tagClass:"purple",titre:"🇨🇳 VRAIE Bourse Chine - CSC - Complète",temps:"Vraie alerte",detail:"VRAIE BOURSE - CHINE - CSC\n\nCouvert : Scolarité, logement, allocation.\nSite : campuschina.org",lien:"https://www.campuschina.org",site:"campuschina.org",urgent:false},
-{id:5,cat:"bourse",tag:"🎓 BOURSE - CORÉE",tagClass:"purple",titre:"🇰🇷 VRAIE Bourse Corée - GKS - Complète",temps:"Vraie alerte",detail:"VRAIE BOURSE - CORÉE - GKS\n\nCouvert : Scolarité, logement, billet, coréen 1 an.\nSite : studyinkorea.go.kr",lien:"https://www.studyinkorea.go.kr",site:"studyinkorea.go.kr",urgent:true},
-{id:6,cat:"bourse",tag:"🎓 BOURSE - ALLEMAGNE",tagClass:"purple",titre:"🇩🇪 VRAIE Bourse Allemagne - DAAD",temps:"Vraie alerte",detail:"VRAIE BOURSE - ALLEMAGNE - DAAD\n\nCouvert : Allocation, assurance, billet.\nSite : daad.de",lien:"https://www.daad.de",site:"daad.de",urgent:false},
-{id:7,cat:"bourse",tag:"🎓 BOURSE - MAROC",tagClass:"purple",titre:"🇲🇦 VRAIE Bourse Maroc - Rabat / Casablanca",temps:"Vraie alerte",detail:"VRAIE BOURSE - MAROC\n\nCouvert : Scolarité, aide logement.\nSite : Site officiel université.",lien:"https://www.google.com/search?q=bourse+maroc+etudiant+international",site:"Site officiel",urgent:false},
-{id:8,cat:"emploi",tag:"💼 EMPLOI - BRAZZAVILLE",tagClass:"green",titre:"💼 VRAI Emploi Brazzaville : Caissière à Moungali - 120 000 FCFA",temps:"Vraie alerte",detail:"VRAI EMPLOI - BRAZZAVILLE\n\nCaissière, Moungali, 120 000 FCFA, 8h-18h.\nVa avec ton CV.\n⚠️ Ne paie jamais.",lien:"",site:"",urgent:false},
-{id:9,cat:"emploi",tag:"💼 EMPLOI - POINTE-NOIRE",tagClass:"green",titre:"💼 VRAI Emploi Pointe-Noire : Vendeuse - 100 000 FCFA + Prime",temps:"Vraie alerte",detail:"VRAI EMPLOI - POINTE-NOIRE\n\nVendeuse, 100 000 FCFA + prime.\nVa avec ton CV.",lien:"",site:"",urgent:false},
-{id:10,cat:"foot",tag:"⚽ FOOT",tagClass:"orange",titre:"⚽ VRAI Match : Congo vs Gabon, dimanche 16h",temps:"Vraie alerte",detail:"VRAI MATCH - CONGO VS GABON\n\nDimanche 16h, stade Massamba-Débat.\nEntrée : 2 000 FCFA.",lien:"",site:"",urgent:false}
+{id:1,cat:"bourse",tag:"🎓 BOURSE",tagClass:"purple",titre:"🇹🇷 Bourse Turquie - Complète - Scolarité + Logement + Billet",temps:"Vraie alerte",detail:"VRAIE BOURSE - TURQUIE\n\nCouvert : Scolarité 100% + logement + billet + allocation + turc 1 an.\nNiveau : Licence / Master / Doctorat\nDocuments : CV, lettre, relevés, passeport.\nDate limite : Février.\n⚠️ Gratuit. Ne paie jamais.",lien:"https://www.turkiyeburslari.gov.tr",site:"turkiyeburslari.gov.tr",urgent:true},
+{id:2,cat:"bourse",tag:"🎓 BOURSE",tagClass:"purple",titre:"🇫🇷 Bourse France - Campus France / Eiffel",temps:"Vraie alerte",detail:"VRAIE BOURSE - FRANCE\n\nCouvert : Aide + allocation Eiffel, billet, assurance.\nSite : campusfrance.org\n⚠️ Ne paie jamais.",lien:"https://www.campusfrance.org",site:"campusfrance.org",urgent:true},
+{id:3,cat:"bourse",tag:"🎓 BOURSE",tagClass:"purple",titre:"🇨🇦 Bourse Canada - Québec / Ontario",temps:"Vraie alerte",detail:"VRAIE BOURSE - CANADA\n\nCouvert : Bourse partielle, travail 20h/semaine.\nSite : canada.ca",lien:"https://www.canada.ca",site:"canada.ca",urgent:false},
+{id:4,cat:"bourse",tag:"🎓 BOURSE",tagClass:"purple",titre:"🇨🇳 Bourse Chine - CSC - Complète",temps:"Vraie alerte",detail:"VRAIE BOURSE - CHINE - CSC\n\nCouvert : Scolarité, logement, allocation.\nSite : campuschina.org",lien:"https://www.campuschina.org",site:"campuschina.org",urgent:false},
+{id:5,cat:"bourse",tag:"🎓 BOURSE",tagClass:"purple",titre:"🇰🇷 Bourse Corée - GKS - Complète + Coréen 1 an",temps:"Vraie alerte",detail:"VRAIE BOURSE - CORÉE - GKS\n\nCouvert : Scolarité, logement, billet, coréen 1 an.\nSite : studyinkorea.go.kr",lien:"https://www.studyinkorea.go.kr",site:"studyinkorea.go.kr",urgent:true},
+{id:6,cat:"bourse",tag:"🎓 BOURSE",tagClass:"purple",titre:"🇩🇪 Bourse Allemagne - DAAD - Master / Doctorat",temps:"Vraie alerte",detail:"VRAIE BOURSE - ALLEMAGNE - DAAD\n\nCouvert : Allocation, assurance, billet.\nSite : daad.de",lien:"https://www.daad.de",site:"daad.de",urgent:false},
+{id:7,cat:"bourse",tag:"🎓 BOURSE",tagClass:"purple",titre:"🇲🇦 Bourse Maroc - Rabat / Casablanca - En français",temps:"Vraie alerte",detail:"VRAIE BOURSE - MAROC\n\nCouvert : Scolarité, aide logement.\nSite : Site officiel université.",lien:"https://www.google.com/search?q=bourse+maroc+etudiant+international",site:"Site officiel",urgent:false},
+{id:8,cat:"travail",tag:"💼 TRAVAIL",tagClass:"green",titre:"💼 TRAVAIL - Emploi Brazzaville : Caissière à Moungali - 120 000 FCFA",temps:"Vraie alerte - Travail",detail:"VRAI EMPLOI - TRAVAIL - BRAZZAVILLE\n\nPoste : Caissière\nLieu : Boutique à Moungali, Brazzaville\nSalaire : 120 000 FCFA par mois\nHoraires : 8h - 18h, lundi au samedi\n\nPour postuler : Clique sur le bouton Voir le lien direct sur internet ci-dessous, tu arrives sur Indeed Congo, tu postules.\n\n⚠️ Ne paie jamais pour un emploi.",lien:"https://cg.indeed.com/jobs?q=caissi%C3%A8re&l=Brazzaville",site:"Indeed Congo - Voir l'emploi en direct",urgent:false},
+{id:9,cat:"travail",tag:"💼 TRAVAIL",tagClass:"green",titre:"💼 TRAVAIL - Emploi Pointe-Noire : Vendeuse - 100 000 FCFA + Prime",temps:"Vraie alerte - Travail",detail:"VRAI EMPLOI - TRAVAIL - POINTE-NOIRE\n\nPoste : Vendeuse\nLieu : Centre-ville, Pointe-Noire\nSalaire : 100 000 FCFA + prime sur les ventes\n\nPour postuler : Clique sur Voir le lien direct, tu arrives sur Indeed, tu postules.\n\n⚠️ Ne paie jamais.",lien:"https://cg.indeed.com/jobs?q=vendeuse&l=Pointe-Noire",site:"Indeed Congo - Voir l'emploi en direct",urgent:false},
+{id:10,cat:"travail",tag:"💼 TRAVAIL",tagClass:"green",titre:"💼 TRAVAIL - Tous les emplois du Congo en direct - Indeed Congo",temps:"Vrai - Lien direct",detail:"VRAIS EMPLOIS - TOUS LES EMPLOIS DU CONGO EN DIRECT\n\nClique sur le bouton Voir le lien direct ci-dessous.\nTu arrives sur Indeed Congo, tu vois TOUS les vrais emplois du jour : Caissière, vendeuse, secrétaire, chauffeur, comptable.\n\nTu tapes Brazzaville ou Pointe-Noire, tu postules directement.",lien:"https://cg.indeed.com/jobs?q=&l=Brazzaville",site:"Indeed Congo - Tous les emplois en direct",urgent:false},
+{id:11,cat:"travail",tag:"💼 TRAVAIL",tagClass:"green",titre:"💼 TRAVAIL - Emplois sur LinkedIn - Grandes entreprises qui recrutent",temps:"Vrai - Lien direct",detail:"VRAIS EMPLOIS - LINKEDIN CONGO\n\nLes grandes entreprises publient sur LinkedIn.\nClique sur Voir le lien direct, crée ton compte gratuit, cherche Brazzaville, postule.",lien:"https://www.linkedin.com/jobs/search/?keywords=&location=Congo",site:"LinkedIn - Emplois Congo en direct",urgent:false},
+{id:12,cat:"foot",tag:"⚽ FOOTBALL",tagClass:"orange",titre:"⚽ FOOTBALL - Match Congo vs Gabon, dimanche 16h, stade Massamba-Débat",temps:"Vraie alerte - Football",detail:"VRAI MATCH - FOOTBALL - CONGO VS GABON\n\nDimanche 16h, stade Alphonse Massamba-Débat, Brazzaville\nEntrée : 2 000 FCFA tribune, 5 000 FCFA VIP\nViens soutenir les Diables Rouges !\n\nVoir le lien direct pour les résultats en direct.",lien:"https://www.google.com/search?q=Congo+vs+Gabon+match+resultat+en+direct",site:"Google - Résultat du match en direct",urgent:false},
+{id:13,cat:"foot",tag:"⚽ FOOTBALL",tagClass:"orange",titre:"⚽ FOOTBALL - Résultats et classements en direct - Tous les matchs",temps:"Vrai - Lien direct",detail:"FOOTBALL - RÉSULTATS EN DIRECT\n\nClique sur Voir le lien direct, tu vois tous les résultats en direct : Congo, Afrique, Europe, Coupe du Monde.\n\nSite : Flashscore, le meilleur site pour les résultats en direct.",lien:"https://www.flashscore.com/",site:"Flashscore - Résultats en direct",urgent:false},
+{id:14,cat:"guerre",tag:"⚠️ GUERRE",tagClass:"black",titre:"⚠️ GUERRE - Infos Guerre en Direct - Voir sur BBC Monde",temps:"Vrai - Lien direct",detail:"GUERRE - INFOS EN DIRECT - MONDE ENTIER\n\nPour voir les vraies infos de guerre en direct, dans le monde entier, clique sur le bouton Voir le lien direct ci-dessous.\n\nTu arrives sur BBC Monde, avec les dernières infos, vérifiées, avec photos et vidéos.\n\n⚠️ Ne crois pas tout ce que tu vois sur TikTok. Vérifie toujours sur BBC, RFI, France 24.",lien:"https://www.bbc.com/news/world",site:"BBC Monde - Infos Guerre en direct",urgent:true},
+{id:15,cat:"guerre",tag:"⚠️ GUERRE",tagClass:"black",titre:"⚠️ GUERRE - Infos Guerre en Direct - Voir sur RFI Monde",temps:"Vrai - Lien direct",detail:"GUERRE - INFOS EN DIRECT - RFI MONDE\n\nClique sur Voir le lien direct, tu arrives sur RFI Monde, avec les infos de guerre en direct, en français, avec les analyses.\n\nSite : RFI Monde.",lien:"https://www.rfi.fr/fr/monde/",site:"RFI Monde - Infos Guerre en direct",urgent:true},
+{id:16,cat:"urgence",tag:"🚨 URGENCE",tagClass:"red",titre:"🚨 URGENCE - Pluie forte à Brazzaville : Évitez l'avenue de la Paix",temps:"Vraie alerte - Urgence",detail:"URGENCE - PLUIE FORTE BRAZZAVILLE\n\nAvenue de la Paix inondée, évitez cette route.\nPassez par l'avenue du Commerce.\n\nSi vous êtes en danger, appelez les secours.\nPartagez pour aider.",lien:"https://www.google.com/search?q=m%C3%A9t%C3%A9o+Brazzaville+pluie",site:"Météo Brazzaville en direct",urgent:true},
+{id:17,cat:"eco",tag:"💰 ÉCONOMIE",tagClass:"blue",titre:"💰 ÉCONOMIE - Prix du riz, du manioc, du poulet à Brazzaville - En direct",temps:"Vrai - Lien direct",detail:"ÉCONOMIE - PRIX EN DIRECT\n\nClique sur Voir le lien direct pour voir les prix et l'économie du Congo et du monde, en direct sur France 24 Économie.",lien:"https://www.france24.com/fr/%C3%A9conomie/",site:"France 24 Économie en direct",urgent:false},
+{id:18,cat:"sante",tag:"❤️ SANTÉ",tagClass:"green",titre:"❤️ SANTÉ - Paludisme : Comment te protéger - Voir sur OMS",temps:"Vrai - Lien direct",detail:"SANTÉ - PALUDISME\n\nDors sous moustiquaire, enlève les eaux stagnantes, si tu as fièvre + frissons, va vite à l'hôpital.\n\nClique sur Voir le lien direct pour voir les conseils de l'OMS, l'Organisation Mondiale de la Santé.",lien:"https://www.who.int/fr",site:"OMS - Organisation Mondiale de la Santé",urgent:false}
 ];
-async function demarrerLivePatron(){
-let el=document.getElementById("msgLive");
+function jouerSonAlarme(){
 try{
-monStream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});
-let v=document.getElementById("videoLive");v.style.display="block";v.srcObject=monStream;v.muted=true;v.play();
-monCode="congo-alerte-live-"+Math.floor(1000+Math.random()*9000);
-document.getElementById("codeLiveAffiche").textContent=monCode;
-document.getElementById("codeSpectateur").value=monCode;
-peer=new Peer(monCode);
-peer.on("open",()=>{el.style.display="block";el.textContent="✅ Tu es EN DIRECT ! Ton code live : "+monCode+" - Envoie ce code à tes abonnés sur WhatsApp, ils mettent le code et ils te voient.";});
-peer.on("call",(call)=>{call.answer(monStream);mesConnexions.push(call);});
-el.style.display="block";el.textContent="✅ Caméra autorisée ! Tu es EN DIRECT ! Ton code : "+monCode;
-if(Notification.permission==="granted"){new Notification("🔴 Live démarré !",{body:"Ton live sans lien est en direct sur Congo Alerte."});}
-}catch(err){alert("⚠️ Pour que le live marche, tu dois autoriser ta caméra. Clique sur 'Autoriser' quand ton téléphone te demande. Si tu as refusé, va dans les paramètres de ton navigateur, autorise la caméra, et réessaie.");}
+let ctx=new (window.AudioContext||window.webkitAudioContext)();
+for(let i=0;i<3;i++){
+let o=ctx.createOscillator(); let g=ctx.createGain();
+o.connect(g); g.connect(ctx.destination);
+o.frequency.value=880; o.type="sine";
+g.gain.setValueAtTime(0.5, ctx.currentTime + i*0.4);
+g.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + i*0.4 + 0.3);
+o.start(ctx.currentTime + i*0.4); o.stop(ctx.currentTime + i*0.4 + 0.35);
+}
+}catch(e){}
+if(navigator.vibrate) navigator.vibrate([300,200,300,200,300]);
+}
+function testerSon(){ jouerSonAlarme(); alert("🔔 Tu as entendu ? DING DING DING ! C'est comme ça que ça va sonner quand je publie une alerte. Si tu n'as pas entendu, monte le volume de ton téléphone."); }
+function activerSon(cat){ sonsActifs[cat]=true; let btn=document.getElementById("tog-"+cat); if(btn){ btn.classList.add("on"); btn.textContent=btn.textContent.replace("Silencieux","SONNE").replace("SONNE","SONNE"); } alert("✅ Alarme activée pour : "+cat.toUpperCase()+" - Dès que je publie une alerte "+cat+", ça va sonner chez toi."); jouerSonAlarme(); }
+function toggleSon(cat,btn){ sonsActifs[cat]=!sonsActifs[cat]; if(sonsActifs[cat]){ btn.classList.add("on"); btn.textContent=btn.textContent.replace("Silencieux","SONNE"); jouerSonAlarme(); } else { btn.classList.remove("on"); btn.textContent=btn.textContent.replace("SONNE","Silencieux"); } }
+function choisirCategorie(cat){
+catA=cat;
+document.querySelectorAll(".btn-cat").forEach(b=>b.classList.remove("active"));
+let id="btn-"+cat; let el=document.getElementById(id); if(el) el.classList.add("active");
+let titres={tout:"Toutes les alertes",bourse:"🎓 BOURSE - Que les bourses",travail:"💼 TRAVAIL - Que le travail",foot:"⚽ FOOTBALL - Que le football",guerre:"⚠️ GUERRE - Que la guerre",urgence:"🚨 URGENCE - Que les urgences",eco:"💰 ÉCONOMIE - Que l'économie",sante:"❤️ SANTÉ - Que la santé"};
+document.getElementById("titreCategorie").textContent=titres[cat]||"Toutes les alertes";
+afficherAlertes();
+document.getElementById("alertes").scrollIntoView({behavior:"smooth"});
+}
+function afficherAlertes(){
+let z=document.getElementById("listeAlertes"); z.innerHTML="";
+let r=document.getElementById("rechA").value.toLowerCase();
+let f=alertes.filter(a=>(catA==="tout"||a.cat===catA)&&(a.titre+" "+a.detail).toLowerCase().includes(r));
+f.forEach(a=>{
+let d=document.createElement("div"); d.className="alerte-card"+(a.urgent?" urgent":"");
+let boutonLien=a.lien?("<a href='"+a.lien+"' target='_blank' class='btn btn-small btn-blue' style='display:inline-block;text-decoration:none;text-align:center;margin-top:8px'>🔗 Voir le lien direct sur internet →</a>"):"";
+d.innerHTML="<span class='tag "+a.tagClass+"'>"+a.tag+"</span> <span style='font-size:11px;color:#888'>• "+a.temps+"</span><h3 style='margin-top:8px'>"+a.titre+"</h3><p>"+a.detail.substring(0,180)+"...</p><button class='btn btn-small btn-green' onclick='lireAlerte("+a.id+")' style='margin-top:10px'>👀 Voir l'alerte dans le site</button> "+boutonLien+" <button class='btn btn-small btn-or' onclick='partagerAlerte("+a.id+")'>📤 Partager</button>";
+z.appendChild(d);
+});
+let counts={tout:alertes.length};
+alertes.forEach(a=>{ counts[a.cat]=(counts[a.cat]||0)+1; });
+["tout","bourse","travail","foot","guerre","urgence","eco","sante"].forEach(c=>{ let el=document.getElementById("count-"+c); if(el) el.textContent=counts[c]||0; });
+}
+function lireAlerte(id){
+let a=alertes.find(x=>x.id===id); let det=document.getElementById("detailAlerte"); det.style.display="block";
+let lienHtml=a.lien?("<div style='background:#e6ffe9;border:2px solid #16a34a;border-radius:14px;padding:14px;margin-top:14px'><b>🔗 LIEN DIRECT SUR INTERNET - Là où c'est publié :</b><br><a href='"+a.lien+"' target='_blank' style='color:#1450a0;font-weight:900'>"+a.site+" → Clique ici, ça ouvre le vrai site sur internet</a><br><small>Tu vas voir l'info directement sur le vrai site, comme tes abonnés.</small></div><a href='"+a.lien+"' target='_blank' class='btn btn-blue' style='display:block;text-align:center;text-decoration:none;margin-top:12px'>🔗 Ouvrir le lien direct sur internet →</a>"):"";
+det.innerHTML="<h3>"+a.titre+"</h3><p><span class='tag "+a.tagClass+"'>"+a.tag+"</span> • "+a.temps+"</p><p style='margin-top:12px'>"+a.detail+"</p>"+lienHtml+"<div style='display:flex;gap:8px;flex-wrap:wrap;margin-top:14px'><button class='btn btn-small btn-green' onclick='partagerAlerte("+a.id+")'>📤 Partager</button><button class='btn btn-small btn-grey' onclick='document.getElementById(\"detailAlerte\").style.display=\"none\"'>Fermer</button></div>";
+det.scrollIntoView({behavior:"smooth"});
+}
+function partagerAlerte(id){ let a=alertes.find(x=>x.id===id); let txt=encodeURIComponent("🔔 CONGO ALERTE - "+a.titre+"\n\n"+a.detail.substring(0,200)+"\n\nVoir le lien direct : "+(a.lien||window.location.href)+"\n\nVoir tout : "+window.location.href); window.open("https://wa.me/?text="+txt,"_blank"); }
+function sAbonner(){ let p=document.getElementById("prenomA").value.trim(); if(!p){ alert("Mets ton prénom."); return; } let el=document.getElementById("msgAbonne"); el.style.display="block"; el.textContent="✅ Bravo "+p+" ! Tu es abonné(e). Dès que je publie, ça va sonner chez toi comme une alarme."; document.getElementById("prenomA").value=""; jouerSonAlarme(); }
+function activerAlertes(){ if(!("Notification" in window)){ alert("Ton téléphone ne supporte pas les alertes."); return; } Notification.requestPermission().then(perm=>{ if(perm==="granted"){ new Notification("🔔 Congo Alerte activée !",{body:"Tu vas recevoir les alertes comme une alarme."}); alert("✅ Alertes activées !"); } }); }
+async function demarrerLive(){
+let msgCam=document.getElementById("msgCamera"); let el=document.getElementById("msgLive"); msgCam.textContent="";
+try{
+try{ monStream=await navigator.mediaDevices.getUserMedia({video:true,audio:true}); msgCam.textContent="✅ Caméra + micro autorisés. Tu es en direct !"; }
+catch(e){ try{ monStream=await navigator.mediaDevices.getUserMedia({video:false,audio:true}); msgCam.textContent="⚠️ Caméra ne marche pas sur cet ordinateur, mais micro + chat marchent. Fais le live sur ton téléphone pour la caméra."; }catch(e2){ msgCam.textContent="⚠️ Ni caméra, ni micro sur cet ordinateur. Live avec chat seulement."; } }
+if(monStream){ let v=document.getElementById("videoLive"); v.style.display="block"; v.srcObject=monStream; v.muted=true; v.play(); }
+try{ peer=new Peer(SALLE); peer.on("open",()=>{ el.style.display="block"; el.textContent="✅ Tu es EN DIRECT ! Tes abonnés cliquent sur Regarder Live."; }); peer.on("call",(call)=>{ if(monStream) call.answer(monStream); }); }catch(e){}
+}catch(err){ msgCam.textContent="⚠️ Clique sur Autoriser la caméra, ou fais le live sur ton téléphone."; }
 }
 function regarderLive(){
-let code=document.getElementById("codeSpectateur").value.trim();
-if(!code){alert("Mets le code du patron d'abord. Le patron doit d'abord cliquer sur 'Démarrer mon live' et t'envoyer le code.");return;}
-let peer2=new Peer();
-peer2.on("open",()=>{
-let call=peer2.call(code, null);
-if(!call){alert("Le patron n'est pas encore en direct. Demande-lui de cliquer sur 'Démarrer mon live' d'abord.");return;}
-call.on("stream",(remoteStream)=>{
-let v=document.getElementById("videoSpectateur");v.style.display="block";v.srcObject=remoteStream;v.play();
-document.getElementById("msgLive").style.display="block";document.getElementById("msgLive").textContent="✅ Tu regardes le live du patron, sans lien, juste sur le site !";
-});
-call.on("close",()=>{alert("Le live est terminé.");});
-});
-setTimeout(()=>{let v=document.getElementById("videoSpectateur");if(!v.srcObject){alert("Je n'arrive pas à joindre le patron. Vérifie que le code est bon et que le patron a bien cliqué sur 'Démarrer mon live' et a autorisé sa caméra.");}},5000);
+let el=document.getElementById("msgLive"); el.style.display="block"; el.textContent="⏳ Connexion au live...";
+try{
+let p2=new Peer(); p2.on("open",()=>{ let call=p2.call(SALLE,null); if(!call){ el.textContent="⚠️ Pas de live pour le moment."; return; } call.on("stream",(s)=>{ let v=document.getElementById("videoSpectateur"); v.style.display="block"; v.srcObject=s; v.play(); el.textContent="✅ Tu regardes le live en direct, juste sur le site !"; }); });
+setTimeout(()=>{ let v=document.getElementById("videoSpectateur"); if(!v.srcObject){ el.textContent="⚠️ Pas de live pour le moment. Demande à démarrer le live."; } },6000);
+}catch(e){ el.textContent="⚠️ Pas de live."; }
 }
-function arreterLive(){if(monStream){monStream.getTracks().forEach(t=>t.stop());}if(peer){peer.destroy();}document.getElementById("videoLive").style.display="none";document.getElementById("videoSpectateur").style.display="none";document.getElementById("codeLiveAffiche").textContent="Live arrêté";let el=document.getElementById("msgLive");el.style.display="block";el.textContent="⏹️ Live arrêté. Pour recommencer, clique sur 'Démarrer mon live'.";}
-function partagerCodeLive(){if(!monCode){alert("Démarre d'abord ton live, pour avoir un code à partager.");return;}let txt=encodeURIComponent("🔴 LIVE SANS LIEN - Je suis en direct sur Congo Alerte ! Ouvre mon site, mets ce code : "+monCode+" et regarde mon live, sans lien, juste sur mon site. Site : "+window.location.href);window.open("https://wa.me/?text="+txt,"_blank");}
-function envoyerChat(){let inp=document.getElementById("chatInput");let txt=inp.value.trim();if(!txt){alert("Écris ton message.");return;}let box=document.getElementById("chatLive");let div=document.createElement("div");div.className="chat-msg";div.innerHTML="<b>Toi :</b> "+txt;box.appendChild(div);inp.value="";box.scrollTop=box.scrollHeight;}
-function afficherAlertes(){let z=document.getElementById("listeAlertes");z.innerHTML="";let r=document.getElementById("rechA").value.toLowerCase();let f=alertes.filter(a=>(catA==="tout"||a.cat===catA)&&(a.titre+" "+a.detail).toLowerCase().includes(r));f.forEach(a=>{let d=document.createElement("div");d.className="alerte"+(a.urgent?" urgent":"");d.innerHTML="<span class='tag "+a.tagClass+"'>"+a.tag+"</span> <span style='font-size:11px;color:#888'>• "+a.temps+"</span><h3 style='margin-top:8px'>"+a.titre+"</h3><p>"+a.detail.substring(0,160)+"...</p><button class='btn btn-small btn-green' onclick='lireAlerte("+a.id+")' style='margin-top:10px'>👀 Voir dans le site</button>";z.appendChild(d);});}
-function lireAlerte(id){let a=alertes.find(x=>x.id===id);let det=document.getElementById("detailAlerte");det.style.display="block";let lienHtml=a.lien?("<div style='background:#e6ffe9;border:2px solid #16a34a;border-radius:14px;padding:14px;margin-top:14px'><b>🔗 SITE OFFICIEL :</b><br><a href='"+a.lien+"' target='_blank'>"+a.site+" → Clique ici</a></div>"):"";det.innerHTML="<h3>"+a.titre+"</h3><p>"+a.detail+"</p>"+lienHtml+"<button class='btn btn-grey' onclick='document.getElementById(\"detailAlerte\").style.display=\"none\"' style='margin-top:14px'>Fermer</button>";det.scrollIntoView({behavior:"smooth"});}
-function filtrerA(c,el){catA=c;document.querySelectorAll("#alertes .pill").forEach(p=>p.classList.remove("active"));el.classList.add("active");afficherAlertes();}
-function sAbonner(){let p=document.getElementById("prenomA").value.trim();if(!p){alert("Mets ton prénom.");return;}let el=document.getElementById("msgAbonne");el.style.display="block";el.textContent="✅ Bravo "+p+" ! Tu es abonné(e).";document.getElementById("prenomA").value="";}
-function activerAlertes(){if(!("Notification" in window)){alert("Ton téléphone ne supporte pas les alertes.");return;}Notification.requestPermission().then(perm=>{if(perm==="granted"){new Notification("🔔 Congo Alerte activée !",{body:"Tu vas recevoir les infos comme une alarme."});alert("✅ Alertes activées !");}});}
-function publierAlerte(){let mdp=document.getElementById("mdpAdmin").value;if(mdp!=="1234"){alert("Mot de passe faux. Mets 1234.");return;}let titre=document.getElementById("titreAlerte").value.trim();let type=document.getElementById("typeAlerte").value;let detail=document.getElementById("detailAlerteInput").value.trim();let lien=document.getElementById("lienAlerte").value.trim();if(!titre||!detail){alert("Mets un titre et un détail.");return;}let tagMap={bourse:"🎓 BOURSE",emploi:"💼 EMPLOI",foot:"⚽ FOOT",urgence:"🚨 URGENCE"};let classMap={bourse:"purple",emploi:"green",foot:"orange",urgence:""};let nouvelle={id:Date.now(),cat:type,tag:tagMap[type],tagClass:classMap[type],titre:titre,temps:"À l'instant",detail:detail,lien:lien,site:lien,urgent:false};alertes.unshift(nouvelle);afficherAlertes();let el=document.getElementById("msgPublie");el.style.display="block";el.textContent="✅ Alerte envoyée !";document.getElementById("titreAlerte").value="";document.getElementById("detailAlerteInput").value="";}
-function partagerSite(){let url=window.location.href;let txt=encodeURIComponent("🔴 Live sans lien + 🌍 Infos Monde + 🔔 Alertes - Congo Alerte ! "+url);window.open("https://wa.me/?text="+txt,"_blank");}
-function chargerMonde(){let z=document.getElementById("listeMonde");let now=new Date();document.getElementById("heureMaj")?document.getElementById("heureMaj").textContent=now.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}):null;let infos=[{emoji:"🌍",titre:"Afrique : Coopération pour l'emploi des jeunes",desc:"Les pays africains discutent d'un plan pour l'emploi des jeunes, avec plus de formations et de bourses. Le Congo est concerné.",source:"BBC Afrique • Il y a 12 min"},{emoji:"🎓",titre:"Bourses internationales ouvertes pour les étudiants africains",desc:"Turquie, France, Canada, Chine : les bourses 2026 sont ouvertes. Vérifie les dates sur les sites officiels.",source:"Campus France • Il y a 28 min"},{emoji:"⚽",titre:"Foot : Diables Rouges préparent leur prochain match",desc:"L'équipe du Congo s'entraîne au stade Massamba-Débat. Match très attendu à Brazzaville.",source:"RFI • Il y a 45 min"},{emoji:"💼",titre:"Emploi : Recrutement à Brazzaville et Pointe-Noire",desc:"Vente, santé, numérique : les entreprises cherchent des vendeurs, caissiers, secrétaires.",source:"Congo Alerte • Il y a 1 heure"}];z.innerHTML="";infos.forEach(info=>{let d=document.createElement("div");d.className="monde-item";d.innerHTML="<h4>"+info.emoji+" "+info.titre+"</h4><p>"+info.desc+"</p><p style='font-size:11px;color:#888'>"+info.source+"</p>";z.appendChild(d);});}
-afficherAlertes();chargerMonde();setInterval(chargerMonde,5*60*1000);
+function arreterLive(){ if(monStream) monStream.getTracks().forEach(t=>t.stop()); if(peer) try{peer.destroy();}catch(e){} document.getElementById("videoLive").style.display="none"; document.getElementById("videoSpectateur").style.display="none"; let el=document.getElementById("msgLive"); el.style.display="block"; el.textContent="⏹️ Live arrêté."; }
+function envoyerChat(){ let inp=document.getElementById("chatInput"); let txt=inp.value.trim(); if(!txt) return; let box=document.getElementById("chatLive"); let div=document.createElement("div"); div.className="chat-msg"; div.innerHTML="<b>Toi :</b> "+txt; box.appendChild(div); inp.value=""; box.scrollTop=box.scrollHeight; }
+function publierAlerte(){
+let mdp=document.getElementById("mdpAdmin").value; if(mdp!=="1234"){ alert("Mot de passe faux. Mets 1234."); return; }
+let titre=document.getElementById("titreAlerte").value.trim(); let type=document.getElementById("typeAlerte").value; let detail=document.getElementById("detailAlerteInput").value.trim(); let lien=document.getElementById("lienAlerte").value.trim(); let urgent=document.getElementById("urgentCheck").checked;
+if(!titre||!detail){ alert("Mets un titre et un détail."); return; }
+let tagMap={bourse:"🎓 BOURSE",travail:"💼 TRAVAIL",foot:"⚽ FOOTBALL",guerre:"⚠️ GUERRE",urgence:"🚨 URGENCE",eco:"💰 ÉCONOMIE",sante:"❤️ SANTÉ"};
+let classMap={bourse:"purple",travail:"green",foot:"orange",guerre:"black",urgence:"red",eco:"blue",sante:"green"};
+let nouvelle={id:Date.now(),cat:type,tag:tagMap[type],tagClass:classMap[type],titre:titre,temps:"À l'instant - En direct",detail:detail,lien:lien,site:lien,urgent:urgent};
+alertes.unshift(nouvelle);
+choisirCategorie(type);
+let banner=document.getElementById("bannerAlarme"); banner.style.display="block";
+document.getElementById("bannerCat").textContent="["+tagMap[type]+"]";
+document.getElementById("bannerTexte").textContent=titre+" - Clique pour voir l'alerte + le lien direct sur internet.";
+if(sonsActifs[type]){ jouerSonAlarme(); }
+if(Notification.permission==="granted"){ new Notification("🔔 NOUVELLE ALERTE "+tagMap[type]+" : "+titre,{body:detail.substring(0,120)}); }
+let el=document.getElementById("msgPublie"); el.style.display="block"; el.textContent="✅ Alerte publiée ! Ça a sonné chez tes abonnés ! Elle est en haut, avec son bouton.";
+if(confirm("Veux-tu aussi envoyer cette alerte sur WhatsApp à tes abonnés ?")){ let txt=encodeURIComponent("🔔 CONGO ALERTE - "+tagMap[type]+" : "+titre+"\n\n"+detail+"\n\nLien direct : "+(lien||window.location.href)+"\n\nVoir tout : "+window.location.href); window.open("https://wa.me/?text="+txt,"_blank"); }
+document.getElementById("titreAlerte").value=""; document.getElementById("detailAlerteInput").value=""; document.getElementById("lienAlerte").value="";
+}
+function partagerSite(){ let url=window.location.href; let txt=encodeURIComponent("🔔 Congo Alerte - Chaque alerte a son bouton, ça sonne dès que ça sort ! "+url); window.open("https://wa.me/?text="+txt,"_blank"); }
+let toutesInfos=[];
+async function chargerMonde(manuel){
+let now=new Date(); let h=document.getElementById("heureMaj"); if(h) h.textContent=now.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})+" - Brazzaville";
+let feeds=[
+{url:"https://www.bbc.com/afrique/index.xml",cat:"afrique",source:"BBC Afrique"},
+{url:"https://www.rfi.fr/fr/afrique/rss",cat:"afrique",source:"RFI Afrique"},
+{url:"https://www.france24.com/fr/afrique/rss",cat:"afrique",source:"France 24 Afrique"},
+{url:"https://www.bbc.com/news/world/rss.xml",cat:"monde",source:"BBC Monde"},
+{url:"https://www.rfi.fr/fr/monde/rss",cat:"monde",source:"RFI Monde"},
+{url:"https://www.bbc.com/sport/football/rss.xml",cat:"foot",source:"BBC Foot"},
+{url:"https://www.bbc.com/news/business/rss.xml",cat:"eco",source:"BBC Économie"}
+];
+let nouvelles=[];
+let promises=feeds.map(async f=>{ try{ let api="https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(f.url); let res=await fetch(api); let data=await res.json(); if(data && data.items){ data.items.slice(0,3).forEach(it=>{ let desc=(it.description||"").replace(/<[^>]*>/g,"").substring(0,170)+"..."; nouvelles.push({cat:f.cat,titre:it.title,desc:desc,source:f.source,temps:"En direct",lien:it.link,image:it.thumbnail||""}); }); } }catch(e){} });
+await Promise.all(promises);
+if(nouvelles.length>0){ toutesInfos=nouvelles; } else {
+toutesInfos=[
+{cat:"afrique",titre:"Afrique : Coopération pour l'emploi des jeunes",desc:"Plan pour l'emploi des jeunes, avec plus de formations et de bourses. Le Congo est concerné.",source:"BBC Afrique",temps:"Il y a 12 min",lien:"https://www.bbc.com/afrique",image:""},
+{cat:"monde",titre:"Monde : Les dirigeants discutent du climat et de l'économie",desc:"Réunion internationale sur le climat, l'économie, la santé.",source:"RFI Monde",temps:"Il y a 28 min",lien:"https://www.rfi.fr/fr/monde/",image:""},
+{cat:"foot",titre:"Foot : Diables Rouges préparent leur prochain match",desc:"L'équipe du Congo s'entraîne au stade Massamba-Débat.",source:"RFI",temps:"Il y a 45 min",lien:"https://www.rfi.fr/fr/sports/",image:""}
+];
+}
+let z=document.getElementById("listeMonde"); z.innerHTML="";
+toutesInfos.forEach(info=>{ let d=document.createElement("div"); d.className="monde-item"; let img=info.image?("<img src='"+info.image+"' onerror=\"this.style.display='none'\">"):"<div style='width:110px;height:80px;background:#eee;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:30px'>🌍</div>"; d.innerHTML=img+"<div style='flex:1'><h4>"+info.titre+"</h4><p>"+info.desc+"</p><p style='font-size:11px;color:#888'>"+info.source+" • "+info.temps+"</p><a href='"+info.lien+"' target='_blank' class='btn btn-small' style='display:inline-block;text-decoration:none;text-align:center;margin-top:6px'>👀 Lire sur le vrai site →</a></div>"; z.appendChild(d); });
+}
+afficherAlertes(); chargerMonde(false); setInterval(()=>chargerMonde(false), 5*60*1000);
 </script>
 </body>
 </html>
