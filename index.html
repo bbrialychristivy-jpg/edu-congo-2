@@ -127,5 +127,16 @@ let toutesInfos=[];
 async function chargerMonde(manuel){let now=new Date();let h=document.getElementById("heureMaj");if(h)h.textContent=now.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})+" - Brazzaville";let feeds=[{url:"https://www.bbc.com/afrique/index.xml",cat:"afrique",source:"BBC Afrique"},{url:"https://www.rfi.fr/fr/afrique/rss",cat:"afrique",source:"RFI Afrique"},{url:"https://www.france24.com/fr/afrique/rss",cat:"afrique",source:"France 24 Afrique"},{url:"https://www.bbc.com/news/world/rss.xml",cat:"monde",source:"BBC Monde"},{url:"https://www.rfi.fr/fr/monde/rss",cat:"monde",source:"RFI Monde"},{url:"https://www.bbc.com/sport/football/rss.xml",cat:"foot",source:"BBC Foot"}];let nouvelles=[];let promises=feeds.map(async f=>{try{let api="https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(f.url);let res=await fetch(api);let data=await res.json();if(data&&data.items){data.items.slice(0,3).forEach(it=>{let desc=(it.description||"").replace(/<[^>]*>/g,"").substring(0,170)+"...";nouvelles.push({cat:f.cat,titre:it.title,desc:desc,source:f.source,temps:"En direct",lien:it.link,image:it.thumbnail||""});});}}catch(e){}});await Promise.all(promises);if(nouvelles.length>0)toutesInfos=nouvelles;else toutesInfos=[{cat:"afrique",titre:"Afrique : Coopération pour l'emploi des jeunes",desc:"Plan pour l'emploi des jeunes, avec plus de formations et de bourses.",source:"BBC Afrique",temps:"Il y a 12 min",lien:"https://www.bbc.com/afrique",image:""}];let z=document.getElementById("listeMonde");z.innerHTML="";toutesInfos.forEach(info=>{let d=document.createElement("div");d.className="monde-item";let img=info.image?("<img src='"+info.image+"' onerror=\"this.style.display='none'\">"):"<div style='width:110px;height:80px;background:#eee;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:30px'>🌍</div>";d.innerHTML=img+"<div style='flex:1'><h4>"+info.titre+"</h4><p>"+info.desc+"</p><p style='font-size:11px;color:#888'>"+info.source+" • "+info.temps+"</p><a href='"+info.lien+"' target='_blank' class='btn btn-small' style='display:inline-block;text-decoration:none;text-align:center;margin-top:6px'>👀 Lire sur le vrai site →</a></div>";z.appendChild(d);});}
 afficherAlertes();chargerMonde(false);setInterval(()=>chargerMonde(false),5*60*1000);
 </script>
+  <h2>Nos derniers articles</h2>
+<ul>
+<li><a href="ecoles-brazzaville.html">Les écoles à Brazzaville</a></li>
+<li><a href="comment-bien-etudier.html">Comment bien étudier à la maison</a></li>
+<li><a href="vie-a-brazzaville.html">La vie à Brazzaville</a></li>
+<li><a href="football-au-congo.html">Le football au Congo</a></li>
+<li><a href="musique-au-congo.html">La musique au Congo</a></li>
+<li><a href="marches-de-brazzaville.html">Les marchés de Brazzaville</a></li>
+<li><a href="importance-de-lire.html">L'importance de lire</a></li>
+</ul>
+<p><a href="about.html">À propos</a> | <a href="contact.html">Contact</a> | <a href="privacy.html">Politique de confidentialité</a></p>
 </body>
 </html>
